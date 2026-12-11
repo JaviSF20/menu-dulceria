@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12081c">
+<title>Cineplex · Menú de dulcería</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
+<style>
+  :root{
+    --bg:#12081c; --card:#1a0b29; --card2:#26123a;
+    --gold:#f4b63b; --gold-l:#ffe08a; --gold-d:#c98512;
+    --text:#f7f1ff; --muted:#bcaad3; --line:rgba(244,182,59,.55);
+    --violet:#8f3fff; --ok:#57d9a3;
+    --r:18px;
+    --font:"Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --goldgrad:linear-gradient(180deg,var(--gold-l),var(--gold) 55%,var(--gold-d));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--font);font-weight:600;color:var(--text);background:var(--bg);min-height:100vh;
+    background-image:
+      radial-gradient(120% 55% at 100% 0%, rgba(143,63,255,.38), transparent 60%),
+      radial-gradient(90% 45% at 0% 100%, rgba(143,63,255,.18), transparent 60%);
+    background-attachment:fixed;
+    padding-bottom:calc(100px + env(safe-area-inset-bottom));
+  }
+  button{font:inherit;color:inherit}
+  button:focus-visible, select:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+  /* Encabezado */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .logo{width:38px;height:38px;flex:none}
+  .wordmark{font-weight:800;font-size:26px;letter-spacing:-.5px;line-height:1}
+  .sub{font-size:11px;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:var(--gold);margin-top:5px;font-weight:800}
+  .cine{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.04);font-size:13.5px;flex:none}
+  .cine select{
+    appearance:none;-webkit-appearance:none;background:transparent;border:0;color:var(--text);font:inherit;font-weight:700;
+    padding-right:16px;cursor:pointer;max-width:140px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23f4b63b' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right center;
+  }
+  .cine select option{color:#111;background:#fff}
+  .hint{color:var(--muted);font-size:14px;line-height:1.45;padding:6px 0 10px}
+
+  /* Pestañas */
+  .tabs{
+    position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
+    margin:0 -16px;padding:10px 16px 12px;
+    background:linear-gradient(var(--bg) 75%, rgba(18,8,28,0));
+  }
+  .tab{
+    appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:700;font-size:14px;
+    padding:10px 4px;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px
+  }
+  .tab[aria-selected="true"]{background:var(--goldgrad);color:#2a1400;border-color:transparent}
+  .badge{min-width:20px;height:20px;border-radius:999px;background:var(--violet);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center;padding:0 6px}
+  .badge.on{display:inline-flex}
+
+  /* Secciones */
+  .sec{margin:16px 0 10px;display:flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}
+  .sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* Tarjetas de combo */
+  .card{
+    position:relative;background:linear-gradient(160deg,var(--card2),var(--card));border:1.5px solid var(--line);
+    border-radius:var(--r);box-shadow:0 10px 28px -14px rgba(143,63,255,.55)
+  }
+  .combo{padding:14px;margin-bottom:12px}
+  .c-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .c-name{font-size:18px;font-weight:800;color:var(--gold-l);text-transform:uppercase;letter-spacing:-.1px;line-height:1.2}
+  .save{flex:none;font-size:12px;font-weight:800;color:#0d2a1e;background:var(--ok);border-radius:999px;padding:4px 9px;white-space:nowrap;margin-top:1px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;list-style:none}
+  .chips li{font-size:13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:5px 10px 5px 8px;white-space:nowrap}
+  .nota{margin-top:10px;font-size:12.5px;line-height:1.4;color:#ffd76a;background:rgba(244,182,59,.09);border:1px dashed rgba(244,182,59,.5);border-radius:10px;padding:7px 10px;font-weight:700}
+  .c-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+  .price{
+    font-weight:800;font-size:20px;color:#2a1400;background:var(--goldgrad);border-radius:12px;padding:6px 14px;
+    box-shadow:0 2px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.55)
+  }
+
+  /* Botones de cantidad */
+  .add{
+    appearance:none;border:1.5px solid var(--gold);background:transparent;color:var(--gold-l);font-weight:800;font-size:14px;
+    border-radius:999px;padding:0 16px;cursor:pointer;min-height:42px;white-space:nowrap
+  }
+  .add.sm{width:42px;padding:0;font-size:22px;line-height:1}
+  .add:active, .step button:active, .tab:active{transform:scale(.96)}
+  .step{display:inline-flex;align-items:center;border:1.5px solid var(--gold);border-radius:999px;background:rgba(244,182,59,.1);min-height:42px;flex:none}
+  .step button{appearance:none;border:0;background:transparent;color:var(--gold-l);font-weight:800;font-size:21px;width:40px;height:40px;cursor:pointer;line-height:1}
+  .step output{min-width:24px;text-align:center;font-weight:800;font-size:16px}
+
+  /* Lista individual */
+  .list{overflow:hidden}
+  .row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid rgba(255,255,255,.07)}
+  .row:first-child{border-top:0}
+  .e{font-size:24px;text-align:center;line-height:1}
+  .r-main .n{font-size:15.5px;font-weight:700;line-height:1.25}
+  .r-main .p{font-weight:800;color:var(--gold-l);font-size:15px;margin-top:2px}
+
+  /* Pedido */
+  .pedido{overflow:hidden}
+  .line{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:13px 14px;border-top:1px solid rgba(255,255,255,.07)}
+  .line:first-child{border-top:0}
+  .l-name{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:8px}
+  .l-name .e{font-size:20px}
+  .l-det{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .l-nota{font-size:12px;color:#ffd76a;margin-top:4px;line-height:1.35}
+  .l-sub{font-size:13px;color:var(--muted);margin-top:5px}
+  .l-sub b{color:var(--text)}
+  .total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 14px 4px;border-top:1.5px solid var(--line)}
+  .total span{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:800}
+  .total strong{font-size:32px;color:var(--gold-l);font-weight:800}
+  .show{padding:2px 14px 16px;font-size:13px;color:var(--muted);text-align:right}
+  .sug{margin:4px 0 12px;border-radius:14px;padding:12px 14px;background:rgba(87,217,163,.1);border:1px solid rgba(87,217,163,.5);display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .sug p{font-size:14px;line-height:1.4}
+  .sug b{color:var(--ok)}
+  .sug button{appearance:none;border:0;background:var(--ok);color:#0d2a1e;font-weight:800;font-size:13.5px;border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap;flex:none}
+  .vaciar{appearance:none;display:block;margin:16px auto 0;background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--muted);border-radius:999px;padding:10px 18px;font-weight:700;font-size:13.5px;cursor:pointer}
+  .vaciar.warn{border-color:#ff7a7a;color:#ffb3b3}
+  .aviso{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5}
+  .empty{text-align:center;padding:40px 18px 34px}
+  .empty .big{font-size:46px}
+  .empty h2{font-size:19px;margin-top:10px;font-weight:800}
+  .empty p{color:var(--muted);font-size:14px;line-height:1.5;margin:8px auto 18px;max-width:300px}
+  .cta{appearance:none;border:0;background:var(--goldgrad);color:#2a1400;font-weight:800;border-radius:999px;padding:12px 20px;cursor:pointer}
+
+  /* Barra inferior */
+  .cartbar{
+    position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,160%);
+    width:min(528px, calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 18px;border-radius:16px;border:0;cursor:pointer;font-weight:800;font-size:14.5px;color:#2a1400;
+    background:var(--goldgrad);box-shadow:0 12px 30px -8px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.55);
+    transition:transform .28s ease, visibility 0s linear .28s;z-index:20;visibility:hidden
+  }
+  .cartbar.show{transform:translate(-50%,0);visibility:visible;transition:transform .28s ease, visibility 0s}
+  .cartbar .tot{display:inline-block;font-size:19px}
+  .cartbar .tot.bump{animation:bump .35s ease}
+  @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+  .foot{color:var(--muted);font-size:12px;text-align:center;padding:26px 0 6px;line-height:1.6}
+
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  @media (max-width:360px){.wordmark{font-size:22px}.c-name{font-size:16.5px}.tab{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e08a1e"/></linearGradient></defs>
+        <circle cx="25" cy="13" r="8" fill="url(#g)"/>
+        <circle cx="13" cy="23" r="9" fill="url(#g)"/>
+        <circle cx="26" cy="28" r="8.5" fill="url(#g)"/>
+      </svg>
+      <div>
+        <div class="wordmark">Cineplex</div>
+        <div class="sub">Menú de dulcería</div>
+      </div>
+    </div>
+    <label class="cine">
+      <span class="sr-only">Cine</span>
+      <span aria-hidden="true">📍</span>
+      <select id="cine"></select>
+    </label>
+  </header>
+
+  <p class="hint">Elige mientras haces fila y llega a caja con tu cuenta lista.</p>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones del menú">
+    <button class="tab" role="tab" data-action="tab" data-tab="combos">Combos</button>
+    <button class="tab" role="tab" data-action="tab" data-tab="individuales">Individuales</button>
+    <button class="tab" role="tab" data-action="tab" data-tab="pedido">Mi pedido <span class="badge" id="badge"></span></button>
+  </nav>
+
+  <main id="main" role="tabpanel"></main>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<button class="cartbar" id="cartbar" data-action="tab" data-tab="pedido" tabindex="-1" aria-hidden="true">
+  <span class="cnt">🛒 Ver pedido</span>
+  <span class="tot">$0</span>
+</button>
+
+<script src="datos.js"></script>
+<script>
+/* =========================================================
+   LÓGICA (no hace falta tocar nada de aquí para abajo)
+   ========================================================= */
+(function () {
+  'use strict';
+  if (typeof COMBOS === 'undefined' || typeof CONFIG === 'undefined') {
+    document.getElementById('main').innerHTML = '<p class="aviso">No se encontró el archivo <b>datos.js</b>. Súbelo junto a index.html.</p>';
+    return;
+  }
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const money = n => '$' + Number(n).toLocaleString('es-MX');
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  const VIGENCIA_PEDIDO = 6 * 60 * 60 * 1000; // el pedido guardado se borra a las 6 h
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  };
+
+  function cineDesdeURL() {
+    let v = '';
+    try { v = decodeURIComponent(location.hash.replace(/^#/, '')); } catch (e) {}
+    if (!v) { try { v = new URLSearchParams(location.search).get('cine') || ''; } catch (e) {} }
+    const c = CONFIG.cines.find(x => norm(x.id) === norm(v) || norm(x.nombre) === norm(v));
+    return c ? c.id : null;
+  }
+
+  const guardado = store.get('cpx-pedido', null);
+  const state = {
+    cine: cineDesdeURL() || store.get('cpx-cine', null) || CONFIG.cines[0].id,
+    tab: 'combos',
+    pedido: guardado && guardado.t && (Date.now() - guardado.t < VIGENCIA_PEDIDO) ? (guardado.items || {}) : {},
+    confirmVaciar: false,
+  };
+  if (!CONFIG.cines.some(c => c.id === state.cine)) state.cine = CONFIG.cines[0].id;
+
+  const variante = () => (CONFIG.cines.find(c => c.id === state.cine) || CONFIG.cines[0]).variante;
+  const combosDisponibles = () => COMBOS.filter(c => !c.soloEn || c.soloEn.includes(variante()));
+  const notaDe = c => c.nota ? (c.nota[variante()] || c.nota.general || '') : '';
+
+  function precioProducto(id) {
+    if (id === 'golosina') return CONFIG.precioGolosina;
+    const p = PRODUCTOS[id];
+    return p && typeof p.precio === 'number' ? p.precio : null;
+  }
+  function ahorroCombo(c) {
+    let s = 0;
+    for (const [id, n] of c.incluye) { const p = precioProducto(id); if (p == null) return null; s += p * n; }
+    const a = s - c.precio;
+    return a > 0 ? a : null;
+  }
+  function etiqueta(id, n) {
+    const p = PRODUCTOS[id];
+    const base = p.corto || p.nombre;
+    return n > 1 ? `${n} ${p.plural || base}` : base;
+  }
+  function itemInfo(key) {
+    const i = key.indexOf(':'); const t = key.slice(0, i); const id = key.slice(i + 1);
+    if (t === 'c') {
+      const c = combosDisponibles().find(x => x.id === id);
+      if (!c) return null;
+      return { nombre: c.nombre, precio: c.precio, e: '🍿', nota: notaDe(c), detalle: c.incluye.map(([x, n]) => etiqueta(x, n)).join(' · ') };
+    }
+    const p = PRODUCTOS[id];
+    if (t !== 'i' || !p || p.soloCombo) return null;
+    return { nombre: p.nombre, precio: p.precio, e: p.e };
+  }
+  function limpiar() {
+    const ok = {};
+    for (const [k, q] of Object.entries(state.pedido || {})) {
+      const n = Math.floor(Number(q));
+      if (n > 0 && itemInfo(k)) ok[k] = Math.min(n, 99);
+    }
+    state.pedido = ok;
+  }
+  function guardar() { store.set('cpx-pedido', { t: Date.now(), items: state.pedido }); }
+  function totales() {
+    let n = 0, t = 0;
+    for (const [k, q] of Object.entries(state.pedido)) { const it = itemInfo(k); if (it) { n += q; t += q * it.precio; } }
+    return { n, t };
+  }
+
+  // Busca el combo que más ahorra con lo que la persona ya eligió suelto.
+  function sugerencia() {
+    if (!CONFIG.mostrarAhorro) return null;
+    const tengo = {};
+    for (const [k, q] of Object.entries(state.pedido)) if (k.startsWith('i:')) tengo[k.slice(2)] = q;
+    let mejor = null;
+    for (const c of combosDisponibles()) {
+      const necesito = {}; let separado = 0, valido = true;
+      for (const [id, n] of c.incluye) {
+        const real = id === 'golosina' ? CONFIG.golosinaEquivale : id;
+        const p = PRODUCTOS[real];
+        if (!p || p.soloCombo || typeof p.precio !== 'number') { valido = false; break; }
+        necesito[real] = (necesito[real] || 0) + n;
+        separado += p.precio * n;
+      }
+      if (!valido) continue;
+      if (!Object.entries(necesito).every(([id, n]) => (tengo[id] || 0) >= n)) continue;
+      const ahorro = separado - c.precio;
+      if (ahorro > 0 && (!mejor || ahorro > mejor.ahorro)) mejor = { c, necesito, ahorro };
+    }
+    return mejor;
+  }
+  function aplicarSugerencia() {
+    const s = sugerencia(); if (!s) return;
+    for (const [id, n] of Object.entries(s.necesito)) {
+      const k = 'i:' + id; const q = (state.pedido[k] || 0) - n;
+      if (q > 0) state.pedido[k] = q; else delete state.pedido[k];
+    }
+    const kc = 'c:' + s.c.id;
+    state.pedido[kc] = (state.pedido[kc] || 0) + 1;
+    guardar(); render();
+  }
+
+  function control(key, label, compacto) {
+    const q = state.pedido[key] || 0;
+    if (!q) {
+      return compacto
+        ? `<button class="add sm" data-action="add" data-key="${esc(key)}" aria-label="Agregar ${esc(label)}">+</button>`
+        : `<button class="add" data-action="add" data-key="${esc(key)}" aria-label="Agregar ${esc(label)}">+ Agregar</button>`;
+    }
+    return `<div class="step" role="group" aria-label="Cantidad de ${esc(label)}">
+      <button data-action="sub" data-key="${esc(key)}" aria-label="Quitar un ${esc(label)}">−</button>
+      <output aria-live="polite">${q}</output>
+      <button data-action="add" data-key="${esc(key)}" aria-label="Agregar otro ${esc(label)}">+</button>
+    </div>`;
+  }
+
+  function cardCombo(c) {
+    const a = CONFIG.mostrarAhorro ? ahorroCombo(c) : null;
+    const nota = notaDe(c);
+    return `<article class="card combo">
+      <div class="c-head"><h3 class="c-name">${esc(c.nombre)}</h3>${a ? `<span class="save">Ahorras ${money(a)}*</span>` : ''}</div>
+      <ul class="chips">${c.incluye.map(([id, n]) => `<li><span aria-hidden="true">${PRODUCTOS[id].e}</span> ${esc(etiqueta(id, n))}</li>`).join('')}</ul>
+      ${nota ? `<p class="nota">${esc(nota)}</p>` : ''}
+      <div class="c-foot"><span class="price">${money(c.precio)}</span>${control('c:' + c.id, c.nombre)}</div>
+    </article>`;
+  }
+  function renderCombos() {
+    const disp = combosDisponibles();
+    return GRUPOS.map(([g, titulo]) => {
+      const cs = disp.filter(c => c.grupo === g);
+      return cs.length ? `<h2 class="sec">${esc(titulo)}</h2>${cs.map(cardCombo).join('')}` : '';
+    }).join('');
+  }
+  function renderIndividuales() {
+    return CATEGORIAS.map(cat => {
+      const items = Object.entries(PRODUCTOS).filter(([, p]) => p.cat === cat && !p.soloCombo);
+      if (!items.length) return '';
+      return `<h2 class="sec">${esc(cat)}</h2><div class="card list">${items.map(([id, p]) => `
+        <div class="row">
+          <span class="e" aria-hidden="true">${p.e}</span>
+          <div class="r-main"><div class="n">${esc(p.nombre)}</div><div class="p">${money(p.precio)}</div></div>
+          ${control('i:' + id, p.nombre, true)}
+        </div>`).join('')}</div>`;
+    }).join('');
+  }
+  function renderPedido() {
+    const keys = Object.keys(state.pedido).sort((a, b) => (a[0] === b[0] ? 0 : a[0] === 'c' ? -1 : 1));
+    if (!keys.length) {
+      return `<div class="card empty">
+        <div class="big" aria-hidden="true">🛒</div>
+        <h2>Tu pedido está vacío</h2>
+        <p>Agrega combos o productos y aquí verás el total para llegar a caja con tu cuenta lista.</p>
+        <button class="cta" data-action="tab" data-tab="combos">Ver combos</button>
+      </div>`;
+    }
+    const { t } = totales();
+    const s = sugerencia();
+    const lineas = keys.map(k => {
+      const it = itemInfo(k); const q = state.pedido[k];
+      return `<div class="line">
+        <div>
+          <div class="l-name"><span class="e" aria-hidden="true">${it.e}</span>${esc(it.nombre)}</div>
+          ${it.detalle ? `<div class="l-det">${esc(it.detalle)}</div>` : ''}
+          ${it.nota ? `<div class="l-nota">${esc(it.nota)}</div>` : ''}
+          <div class="l-sub">${q} × ${money(it.precio)} = <b>${money(q * it.precio)}</b></div>
+        </div>
+        ${control(k, it.nombre, true)}
+      </div>`;
+    }).join('');
+    return `
+      ${s ? `<div class="sug"><p>💡 Lo que llevas se arma con el <b>${esc(s.c.nombre)}</b> y te ahorras <b>${money(s.ahorro)}</b>.</p>
+        <button data-action="swap">Cambiar a combo</button></div>` : ''}
+      <section class="card pedido" aria-label="Tu pedido">
+        ${lineas}
+        <div class="total"><span>Total</span><strong>${money(t)}</strong></div>
+        <p class="show">Muestra esta pantalla en caja</p>
+      </section>
+      <button class="vaciar${state.confirmVaciar ? ' warn' : ''}" data-action="vaciar">${state.confirmVaciar ? '¿Seguro? Toca otra vez para vaciar' : 'Vaciar pedido'}</button>
+      <p class="aviso">Esto no es una compra en línea: sirve para que llegues a caja sabiendo qué pedir y cuánto es. El pago se hace en caja.</p>`;
+  }
+
+  function render(bump) {
+    const main = $('#main');
+    const act = document.activeElement;
+    const foco = act && main.contains(act) && act.dataset ? { a: act.dataset.action, k: act.dataset.key } : null;
+
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === state.tab)));
+    main.innerHTML = state.tab === 'combos' ? renderCombos() : state.tab === 'individuales' ? renderIndividuales() : renderPedido();
+
+    const { n, t } = totales();
+    const badge = $('#badge'); badge.textContent = n; badge.classList.toggle('on', n > 0);
+    const bar = $('#cartbar'); const visible = n > 0 && state.tab !== 'pedido';
+    bar.classList.toggle('show', visible);
+    bar.setAttribute('aria-hidden', String(!visible));
+    bar.tabIndex = visible ? 0 : -1;
+    bar.querySelector('.cnt').textContent = `🛒 ${n} ${n === 1 ? 'artículo' : 'artículos'} · Ver pedido`;
+    const tot = bar.querySelector('.tot'); tot.textContent = money(t);
+    if (bump) { tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump'); }
+
+    $('#foot').innerHTML = (CONFIG.mostrarAhorro ? '*Ahorro calculado contra el precio individual de cada producto.<br>' : '') +
+      'Precios en pesos mexicanos · Sujetos a cambios sin previo aviso';
+
+    if (foco && foco.k) {
+      const sel = k => main.querySelector(`[data-action="${k}"][data-key="${CSS.escape(foco.k)}"]`);
+      const el = sel(foco.a) || sel('add');
+      if (el) el.focus({ preventScroll: true });
+    }
+  }
+
+  function setQty(key, q, bump) {
+    q = Math.max(0, Math.min(99, q));
+    if (q) state.pedido[key] = q; else delete state.pedido[key];
+    state.confirmVaciar = false;
+    guardar(); render(bump);
+  }
+
+  function irATab(tab) {
+    state.tab = tab; state.confirmVaciar = false; render();
+    const y = $('.hint').getBoundingClientRect().bottom + window.scrollY;
+    if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-action]'); if (!b) return;
+    const { action, key, tab } = b.dataset;
+    if (action === 'add') setQty(key, (state.pedido[key] || 0) + 1, true);
+    else if (action === 'sub') setQty(key, (state.pedido[key] || 0) - 1);
+    else if (action === 'tab') irATab(tab);
+    else if (action === 'swap') aplicarSugerencia();
+    else if (action === 'vaciar') {
+      if (state.confirmVaciar) { state.pedido = {}; state.confirmVaciar = false; guardar(); }
+      else state.confirmVaciar = true;
+      render();
+    }
+  });
+
+  const selCine = $('#cine');
+  selCine.innerHTML = CONFIG.cines.map(c => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
+  selCine.value = state.cine;
+  function cambiarCine(id) {
+    state.cine = id; selCine.value = id; store.set('cpx-cine', id);
+    limpiar(); guardar(); render();
+  }
+  selCine.addEventListener('change', () => {
+    try { history.replaceState(null, '', '#' + selCine.value); } catch (e) {}
+    cambiarCine(selCine.value);
+  });
+  window.addEventListener('hashchange', () => { const c = cineDesdeURL(); if (c && c !== state.cine) cambiarCine(c); });
+
+  if (cineDesdeURL()) store.set('cpx-cine', state.cine);
+  limpiar();
+  render();
+})();
+</script>
+</body>
+</html>
